@@ -95,7 +95,7 @@ export class SeasonOptimizerComponent {
         }
 
         // Add points from this tier.
-        const tierFriendshipNodes = tier.rows.flat().filter((node, iNode) => iNode < 2 && node) as INode[];
+        const tierFriendshipNodes = tier.rows.flat().filter((node, iNode) => !(iTier === 0 && iNode === 2) && node && node.item?.group !== "SeasonPass") as INode[];
         const friendshipPerNode = this.tierUnlockCost[iTier + 1] / tierFriendshipNodes.length;
         tierFriendshipNodes.forEach(node => {
           this.nodeValues[node.guid] = friendshipPerNode;
